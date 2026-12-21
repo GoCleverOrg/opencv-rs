@@ -22,3 +22,8 @@ opencv = ["dep:opencv"]
 [dependencies]
 opencv-rs-core = { version = "0.1.2", path = "../opencv-rs-core" }
 opencv = { version = "0.95", optional = true } # Rust crate 0.95+ generates AlgorithmHint bindings reliably for OpenCV 4.10+ system libs; 0.93 only exposed them when the system was 4.11+, breaking Debian trixie builds.
+
+[lints.cargo]
+# A dependency that is only used behind a feature must be optional and
+# enabled by that feature, so the default build does not pull it in.
+unused_dependencies = "deny"
