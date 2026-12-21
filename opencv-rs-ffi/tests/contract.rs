@@ -77,13 +77,10 @@ fn build_test_video() -> PathBuf {
         }
         // Sanity: verify the file can be re-opened and yields a frame.
         let port = OpenCvVideoCapture::new();
-        match port.open(&path, Backend::Auto) {
-            Ok(mut stream) => {
-                if stream.read_frame().is_ok() {
-                    return path;
-                }
+        if let Ok(mut stream) = port.open(&path, Backend::Auto) {
+            if stream.read_frame().is_ok() {
+                return path;
             }
-            Err(_) => {}
         }
         let _ = std::fs::remove_file(&path);
     }
