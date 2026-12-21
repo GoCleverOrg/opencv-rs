@@ -15,10 +15,15 @@ version.workspace = true
 default = []
 # Enables linking against the `opencv` crate. Without this feature the
 # crate compiles to an empty rlib — the OpenCv*-prefixed types only
-# exist when the backend is available. Mirrors the vmb-rs `sdk` feature
-# pattern.
-opencv = ["dep:opencv"]
+# exist when the backend is available, and `opencv-rs-core` is not
+# pulled in. Mirrors the vmb-rs `sdk` feature pattern.
+opencv = ["dep:opencv", "dep:opencv-rs-core"]
 
 [dependencies]
-opencv-rs-core = { version = "0.1.2", path = "../opencv-rs-core" }
+opencv-rs-core = { version = "0.1.2", path = "../opencv-rs-core", optional = true }
 opencv = { version = "0.95", optional = true } # Rust crate 0.95+ generates AlgorithmHint bindings reliably for OpenCV 4.10+ system libs; 0.93 only exposed them when the system was 4.11+, breaking Debian trixie builds.
+
+[lints.cargo]
+# A dependency that is only used behind a feature must be optional and
+# enabled by that feature, so the default build does not pull it in.
+unused_dependencies = "deny"
